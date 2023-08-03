@@ -127,7 +127,7 @@ curl -s -X POST \
 #       "created_at": "2023-08-04T01:39:34.390+09:00",
 #       "updated_at": "2023-08-04T01:39:34.390+09:00",
 #       "desired_delivery_date": "2023-08-10",
-#       "maker_code": "rinnai",
+#       "maker_code": "maker_code",
 #       "order_products": [
 #         {
 #           "id": "Z2lkOi8vdGFub21pbWFzdGVyLXd3dy9PcmRlclByb2R1Y3QvNjM",
