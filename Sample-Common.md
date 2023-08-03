@@ -1,5 +1,6 @@
 # 共通サンプルコード
 
+小売、メーカーどちらでも利用できるAPI
 
 ```fish
 set host "https://development.tanomimaster.com"
