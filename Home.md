@@ -18,18 +18,6 @@ curl -s -H "Authorization: Token $retail_token" "$host/api/v1/retail/shipping_ad
 
 curl -s -H "Authorization: Token $retail_token" "$host/api/v1/retail/shipping_addresses/253c8717952e678106298b6625" | jq
 
-curl -s -H "Authorization: Token $retail_token" "$host/api/v1/master/retails" | jq
-curl -s -H "Authorization: Token $retail_token" "$host/api/v1/master/retails/3ridxeh4s1" | jq
-
-
-curl -s -H "Authorization: Token $retail_token" "$host/api/v1/master/retails/3ridxeh4s1/retail_branches" | jq
-curl -s -H "Authorization: Token $retail_token" "$host/api/v1/master/retails/3ridxeh4s1/retail_branches/88709143c4f7623eb24ff94451" | jq
-
-
-curl -s -H "Authorization: Token $retail_token" "$host/api/v1/master/retails/3ridxeh4s1/retail_branches/88709143c4f7623eb24ff94451/retail_sales_offices" | jq
-curl -s -H "Authorization: Token $retail_token" "$host/api/v1/master/retails/3ridxeh4s1/retail_branches/88709143c4f7623eb24ff94451/retail_sales_offices/3d8836493014050fe80e8e963f" | jq
-
-
 
 curl -s -H "Authorization: Token $retail_token" "$host/api/v1/retail/retail_users" | jq
 
@@ -45,15 +33,7 @@ curl -s -H "Authorization: Token $retail_token" "$host/api/v1/retail/retail_user
 ```fish
 
 set host "https://development.tanomimaster.com"
-set maker_token "FaJGUUbpde4DSuGZUM6VUB4dnboW+0o0XJpyj1g0zNr2w5+8UQghR99Isjzg2Z89"
-
-
-curl -s -H "Authorization: Token $maker_token" "$host/api/v1/master/makers" | jq
-curl -s -H "Authorization: Token $maker_token" "$host/api/v1/master/makers/anedd1bup5" | jq
-curl -s -H "Authorization: Token $maker_token" "$host/api/v1/master/makers/anedd1bup5/maker_branches" | jq
-curl -s -H "Authorization: Token $maker_token" "$host/api/v1/master/makers/anedd1bup5/maker_branches/c6ef06fc9a7efd6045cf9e05c4" | jq
-curl -s -H "Authorization: Token $maker_token" "$host/api/v1/master/makers/anedd1bup5/maker_branches/c6ef06fc9a7efd6045cf9e05c4/maker_sales_offices" | jq
-curl -s -H "Authorization: Token $maker_token" "$host/api/v1/master/makers/anedd1bup5/maker_branches/c6ef06fc9a7efd6045cf9e05c4/maker_sales_offices/b69980937ff8da735504c690bc" | jq
+set retail_token REPLACE_WITH_YOUR_TOKEN
 
 
 # 黒伝連携前キャンセルを取得
@@ -81,8 +61,40 @@ for x in (seq 10)
   curl -s  -H "Authorization: Token $maker_token" "$host/api/v1/maker/orders_makers?status=4&limit=100&page=$x" | jq '.items[].code'
 end
 
-# 1ぺーいに表示する項目を100件
+# 1ページに表示する項目を100件
 curl -s  -H "Authorization: Token $maker_token" "$host/api/v1/maker/orders_makers?status=4&limit=100&delivery_date_from=2023-04-11&delivery_date_to=2023-04-11" | jq
 
 ```
 
+
+
+## 共通
+
+```fish
+set host "https://development.tanomimaster.com"
+set token REPLACE_WITH_YOUR_TOKEN
+
+
+curl -s -H "Authorization: Token $token" "$host/api/v1/master/retails" | jq
+curl -s -H "Authorization: Token $token" "$host/api/v1/master/retails/3ridxeh4s1" | jq
+
+
+curl -s -H "Authorization: Token $token" "$host/api/v1/master/retails/3ridxeh4s1/retail_branches" | jq
+curl -s -H "Authorization: Token $token" "$host/api/v1/master/retails/3ridxeh4s1/retail_branches/88709143c4f7623eb24ff94451" | jq
+
+
+curl -s -H "Authorization: Token $token" "$host/api/v1/master/retails/3ridxeh4s1/retail_branches/88709143c4f7623eb24ff94451/retail_sales_offices" | jq
+curl -s -H "Authorization: Token $token" "$host/api/v1/master/retails/3ridxeh4s1/retail_branches/88709143c4f7623eb24ff94451/retail_sales_offices/3d8836493014050fe80e8e963f" | jq
+
+
+curl -s -H "Authorization: Token $token" "$host/api/v1/master/makers" | jq
+curl -s -H "Authorization: Token $token" "$host/api/v1/master/makers/anedd1bup5" | jq
+curl -s -H "Authorization: Token $token" "$host/api/v1/master/makers/anedd1bup5/maker_branches" | jq
+curl -s -H "Authorization: Token $token" "$host/api/v1/master/makers/anedd1bup5/maker_branches/c6ef06fc9a7efd6045cf9e05c4" | jq
+curl -s -H "Authorization: Token $token" "$host/api/v1/master/makers/anedd1bup5/maker_branches/c6ef06fc9a7efd6045cf9e05c4/maker_sales_offices" | jq
+curl -s -H "Authorization: Token $token" "$host/api/v1/master/makers/anedd1bup5/maker_branches/c6ef06fc9a7efd6045cf9e05c4/maker_sales_offices/b69980937ff8da735504c690bc" | jq
+
+
+
+
+```
