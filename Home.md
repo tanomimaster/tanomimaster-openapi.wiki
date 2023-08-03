@@ -11,4 +11,4 @@ REST APIを利用する際に簡易的にリクエスト内容やレスポンス
 - メーカー向け
   - [[Sample/Maker]]
 - 共通
-  - [[Sample/Common]
+  - [[Sample/Common]]
